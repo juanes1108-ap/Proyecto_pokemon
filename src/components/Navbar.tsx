@@ -1,17 +1,19 @@
-function Navbar(){
+import { Link } from "react-router-dom";
 
-    return(
+function Navbar() {
+
+    return (
 
         <nav className="navbar navbar-expand-lg navbar-dark bg-dark">
 
             <div className="container">
 
-                <a className="navbar-brand" href="/">
+                <Link className="navbar-brand" to="/">
                     🎮 PokéDex
-                </a>
+                </Link>
 
 
-                <button 
+                <button
                     className="navbar-toggler"
                     type="button"
                     data-bs-toggle="collapse"
@@ -23,9 +25,9 @@ function Navbar(){
                 </button>
 
 
-                <div 
-                className="collapse navbar-collapse"
-                id="menu"
+                <div
+                    className="collapse navbar-collapse"
+                    id="menu"
                 >
 
                     <ul className="navbar-nav ms-auto">
@@ -33,24 +35,24 @@ function Navbar(){
 
                         <li className="nav-item">
 
-                            <a 
-                            className="nav-link active"
-                            href="/"
+                            <Link
+                                className="nav-link active"
+                                to="/"
                             >
                                 Inicio
-                            </a>
+                            </Link>
 
                         </li>
 
 
                         <li className="nav-item">
 
-                            <a 
-                            className="nav-link"
-                            href="/favorites"
+                            <Link
+                                className="nav-link"
+                                to="/favorites"
                             >
                                 ❤️ Favoritos
-                            </a>
+                            </Link>
 
                         </li>
 

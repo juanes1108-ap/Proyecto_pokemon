@@ -2,6 +2,9 @@ import { useEffect, useState } from "react";
 
 import PokemonCard from "../components/PokemonCard";
 
+import { getPokemons } from "../services/pokemonService";   
+
+
 
 function Home() {
 
@@ -20,6 +23,8 @@ function Home() {
 
     const [pokemons, setPokemons] = useState([]);
 
+    const [search, setSearch] = useState("");
+
 
     const [loading, setLoading] = useState(true);
 
@@ -34,14 +39,30 @@ function Home() {
     }, []);
 
 
+    const filterPokemon = (pokemonName: any) => {
+
+        setSearch(pokemonName); 
+
+        loadPokemon();
+
+    }
+
 
     const loadPokemon = async () => {
 
 
-        const data = pokemonsHardCoded;
+        const data = await getPokemons(151);
 
+        let dataFiltered;
 
-        setPokemons(data);
+        if(search === '')
+            dataFiltered = data;
+        else
+            dataFiltered = data.filter((pokemon: any) =>
+                pokemon.name.toLowerCase().includes(search.toLowerCase())
+            );
+
+        setPokemons(dataFiltered);
 
 
         setLoading(false);
@@ -68,14 +89,19 @@ function Home() {
                 🎮 Pokédex
             </h1>
 
+            <input
+                type="text"
+                className="form-control mb-4"
+                placeholder="Buscar Pokémon..."
+                value={search}
+                onChange={(e) => filterPokemon(e.target.value)}
+            />
+
 
 
             <div className="row">
-
-
                 {
-
-                    pokemons.map(pokemon => (
+                    pokemons.map((pokemon: any) => (
 
 
                         <div
@@ -85,16 +111,11 @@ function Home() {
 
 
                             <PokemonCard
-
-
-                                name={pokemon.name}
-
-                                image={pokemon.image}
-
-                                type={pokemon.type}
-
-
-                            />
+                            id={pokemon.id}
+                            name={pokemon.name}
+                            image={pokemon.image}
+                            type={pokemon.type}
+/>
 
 
                         </div>
